@@ -10,7 +10,7 @@ const C=[
 ['Black','The Scolding Fortune','#09090B','#18181B','#DC2626',W,'$2,000 per genuine scolding','No bribes, and no provoking it.',60],
 ['Gray','Real Gambler’s Ruin','#6B7280','#4B5563','#9CA3AF',W,'$0.62 per blink, heartbeat or step','50% chance per payout of a one-hour blackout.',5],
 ['White','The Shower Gamble','#F8FAFC','#FFFFFF','#38BDF8',D,'40%: keep $1.24 per shower','60%: lose $2.48 instead.',3],
-['Pink','The Blessing and the Vision','#F9A8D4','#F472B6','#EC4899',D,'Daily: 0.1% of the Blue, Green and Purple rate, plus a blessing','Rising chance of visions of Heaven or Hell.',30],
+['Pink','The Blessing and the Vision','#F9A8D4','#F472B6','#EC4899',D,'Daily: 0.1% of the day’s Blue, Green and Purple total, plus a blessing','Rising chance of visions of Heaven or Hell.',30],
 ['Crimson','Death’s Wish','#881337','#9F1239','#7F1D1D',W,'$40,000 every second','Hourly 99.99% chance to lose a year of life.',1],
 ['Teal','The Mind Twister','#0F766E','#115E59','#0D9488',W,'$400 per new good memory','Fading music in your head; its last stage is death.',4],
 ['Gold','The Midas Curse','#D4AF37','#B8860B','#EAB308',D,'$4,000 per genuine compliment','Every tenth admirer becomes a gold statue.',15],
@@ -90,6 +90,23 @@ function today(){
 }
 if(!get('hist')){const d=get('day');if(d)set('hist',[[d.t,d.p[d.i],d.p[1-d.i]]]);}
 showPicks();life();today();
+let only=-1;
+function filter(){
+  const q=$('q').value.trim().toLowerCase();let total=0;
+  [...$('all').querySelectorAll('.grid')].forEach((grid,g)=>{
+    let shown=0;
+    [...grid.children].forEach((cell,k)=>{
+      const c=C[G[g][1]+k],ok=(only<0||only===g)&&[c[0],c[1],c[6],c[7]].join(' ').toLowerCase().includes(q);
+      cell.hidden=!ok;if(ok)shown++;
+    });
+    grid.hidden=grid.previousElementSibling.hidden=!shown;total+=shown;
+  });
+  $('count').textContent=total?`${total} of ${C.length} cards`:'No cards match. I have not made that one yet.';
+}
+$('groups').innerHTML=['All',...G.map(g=>g[0])].map((name,i)=>`<button class="chip" data-g="${i-1}" aria-pressed="${i===0}">${name}</button>`).join('');
+$('groups').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;only=+b.dataset.g;[...$('groups').children].forEach(x=>x.setAttribute('aria-pressed',x===b));filter()};
+$('q').oninput=filter;
+filter();
 setInterval(()=>{if(done&&Date.now()-since>=864e5)deal()},30000);
 const N={
 Blue:'Natural blinks pay. People who can sneeze with their eyes open lose focus for the length of the sneeze.',
@@ -168,3 +185,41 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
+
+/* income calculator: [fields as [label, default, max], math, note, one-time?] */
+const K={
+Blue:[[['Blinks per minute',15],['Waking hours a day',16,24]],(a,b)=>a*60*b*.2],
+Red:[[],()=>400000,'Paid once. Everyone hears about it for a year.',1],
+Green:[[['Steps a day',6000]],a=>a*.4],
+Yellow:[[['Hours of sleep a night',8,24]],a=>a*40],
+Purple:[[['Average heartbeats a minute',70]],a=>a*1440*.02],
+Orange:[[['Bathroom visits a day',7]],a=>a*4],
+Black:[[['Genuine scoldings a month',2]],a=>a*2000*12/365],
+Gray:[[],()=>.62*2*24,'Rough average: two payouts, then an hour unconscious, all day long.'],
+White:[[['Showers a day',1]],a=>a*(.4*1.24-.6*2.48),'An average. You lose money.'],
+Pink:[[['Blinks a day',14400],['Steps a day',6000],['Heartbeats a day',100800]],(a,b,c)=>(a*.2+b*.4+c*.02)*.001,'0.1% of one day’s Blue, Green and Purple total.'],
+Crimson:[[['Years of life you have left',50]],a=>a/.9999*3600*40000,'Expected total. You would last about one hour for each year.',1],
+Teal:[[],()=>80*400,'Expected total: about 80 good memories before the last stage.',1],
+Gold:[[['Genuine compliments a week',5]],a=>a*4000/7,'Count your admirers. Every tenth turns to gold.'],
+Silver:[[['Idle hours a day',3,24]],a=>a*200,'Each payment wakes an object.'],
+Cyan:[[['New students a week',7,7]],a=>a*800/7],
+Navy:[[['Dreams retold a week',3]],a=>a*2000/7,'You lose one childhood memory for every two dreams.'],
+Lime:[[],()=>(40+40000)/2/7,'Assumes every weekly amount is equally likely. Curses do not stop the money.'],
+Ivory:[[['Misfortunes prevented a week',2]],a=>a*8000/7],
+Ebony:[[],()=>800000-2000000,'The $800,000 loan minus $2,000,000 in repayments over 25 years.',1],
+Violet:[[['Major life decisions a year',2]],a=>a*40000/365],
+Amber:[[['Real comebacks a year',1]],a=>a*4000/365],
+Magenta:[[['Lucky long shots a year',1]],a=>a*40000/365]};
+const usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:Math.abs(v)<100?2:0});
+function total(){
+  const [fields,math,note,once]=K[$('calc').value];
+  const v=math(...fields.map((f,i)=>Math.min(Math.max(+$('k'+i).value||0,0),f[2]??Infinity)));
+  $('out').innerHTML=(once?`<b>${usd(v)}</b> in total`:`<b>${usd(v)}</b> a day<br><b>${usd(v*365)}</b> a year`)+(note?`<br><small>${note}</small>`:'');
+}
+function form(){
+  $('fields').innerHTML=K[$('calc').value][0].map((f,i)=>`<label>${f[0]}<input id="k${i}" class="main" type="number" min="0" ${f[2]?`max="${f[2]}"`:''} value="${f[1]}"></label>`).join('');
+  total();
+}
+$('calc').innerHTML=C.map(c=>`<option value="${c[0]}">${c[0]}: ${c[1]}</option>`).join('');
+$('calc').value='Blue';
+$('calc').onchange=form;$('fields').oninput=total;form();

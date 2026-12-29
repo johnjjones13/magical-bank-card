@@ -10,6 +10,7 @@ A website for a fictional collection of 22 fortune cards, each invented by the D
 - History of past picks, with remarks from the Dealer
 - One permanent lifetime pick
 - Search and group filters
+- Income calculator for all 22 cards
 - A wiki page for every card (spoilers inside)
 - Cards that flip into bank cards
 

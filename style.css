@@ -47,3 +47,12 @@ summary h2{display:inline;border:0}
 .cats{clear:both;border:1px solid #54595d;padding:8px;margin-top:16px;font-size:14px}
 
 .picks{list-style:none;padding:0;max-height:220px;overflow:auto}
+
+#q{width:100%;max-width:420px;cursor:text;font:inherit}
+.chip{margin:6px 3px 0;padding:6px 14px;border-radius:30px;border:1px solid var(--ink);background:none;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--page)}
+[hidden]{display:none!important}
+
+.calc label{display:block;margin-top:10px}
+.calc input{display:block;margin:4px auto;width:160px;cursor:text;text-align:center;font:inherit}
+.calc select{max-width:100%;font:inherit}
