@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Magical Card Collection</title>
+<meta name="claude:search" content="A card-picking website for a fictional collection of magical fortune cards. A silhouette of a man holds two cards, you choose one, and see its reward, its catch and whether it was the better pick. All cards can be browsed, flipped into bank cards and read about on wiki-style pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="wiki" class="wiki" hidden></div>
+<div id="home">
+<h1>All cards have their catches.<br>Your pick for today?</h1>
+<svg class="stage" id="stage" viewBox="0 0 360 440">
+<g fill="none" stroke="#a9a6c0" stroke-width="1.5" stroke-linecap="round" opacity=".3">
+<path d="M96 222C128 202 122 180 122 150C124 96 148 68 184 56C190 60 190 66 188 68C220 78 238 108 238 150C238 180 232 202 264 222"/>
+<path d="M180 86C150 94 142 132 152 164Q180 196 208 164C218 132 210 94 180 86Z"/></g>
+<g id="hands"></g>
+</svg>
+<div id="result" aria-live="polite"></div>
+<h2>Your lifetime pick</h2>
+<div id="life"></div>
+<h2>The whole collection</h2>
+<p>Tap a card to turn it into a bank card.</p>
+<div id="all"></div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
