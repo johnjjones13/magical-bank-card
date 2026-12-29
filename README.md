@@ -33,3 +33,14 @@ Hosted on Cloudflare Workers. `.assetsignore` keeps repository files out of the 
 ## Data
 
 Picks are saved only in your browser's local storage. Clearing site data resets them.
+
+## Credits
+
+Created by johnjjones13 and his agent, Claude Sonnet 5.6.
+
+## License
+
+- **Code:** [MIT](LICENSE)
+- **Lore, card designs and art:** [CC BY-NC-SA 4.0](LICENSE-CONTENT.md)
+
+Make your own cards. Just give credit, keep it non-commercial and share it the same way.
