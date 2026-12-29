@@ -45,3 +45,5 @@ dl{margin:0;padding:0 12px 12px}dt{font-weight:bold;margin-top:8px}dd{margin:0}
 summary{cursor:pointer;border-bottom:1px solid #54595d;margin-top:20px}
 summary h2{display:inline;border:0}
 .cats{clear:both;border:1px solid #54595d;padding:8px;margin-top:16px;font-size:14px}
+
+.picks{list-style:none;padding:0;max-height:220px;overflow:auto}
