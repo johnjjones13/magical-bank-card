@@ -12,7 +12,7 @@ const C=[
 ['White','The Shower Gamble','#F8FAFC','#FFFFFF','#38BDF8',D,'40%: keep $1.24 per shower','60%: lose $2.48 instead.',3],
 ['Pink','The Blessing and the Vision','#F9A8D4','#F472B6','#EC4899',D,'Daily: 0.1% of the day’s Blue, Green and Purple total, plus a blessing','Rising chance of visions of Heaven or Hell.',30],
 ['Crimson','Death’s Wish','#881337','#9F1239','#7F1D1D',W,'$40,000 every second','Hourly 99.99% chance to lose a year of life.',1],
-['Teal','The Mind Twister','#0F766E','#115E59','#0D9488',W,'$400 per new good memory','Fading music in your head; its last stage is death.',4],
+['Teal','The Mind Twister','#0F766E','#115E59','#0D9488',W,'$400 per new good memory','Constant music in your head that cannot be paused, avoided or forgotten; its last stage is death.',4],
 ['Gold','The Midas Curse','#D4AF37','#B8860B','#EAB308',D,'$4,000 per genuine compliment','Every tenth admirer becomes a gold statue.',15],
 ['Silver','The Unpaid Intern','#C0C0C0','#CBD5E1','#A8A9AD',D,'$200 per hour of doing nothing','Each payment wakes a household object.',45],
 ['Cyan','The Unemployed Genius','#22D3EE','#67E8F9','#06B6D4',D,'$800 per object taught, one new student a day','It stays arrogant about its one lesson.',65],
@@ -137,7 +137,7 @@ Black:'The scolding must be genuine. The holder cannot take or offer bribes, and
 Gray:'With a 50% blackout chance on each payout, the holder averages two payouts before passing out.',
 White:'On a losing shower, the loss replaces the reward. On average, the holder loses money.',
 Crimson:'With 50 years of life left, the holder would last about two days.',
-Teal:'Every 10 memories carries a one in three chance of the music starting. Each later threshold moves to the next stage.',
+Teal:'Every 10 new good memories carry a one in three chance of the music starting. After that, every further 10 carry the same chance of advancing a stage. The music never stops, and the holder cannot pause it, avoid it or forget it. When a track ends before the next advance, it loops again and again until a decuplet of memories wins the one in three chance.',
 Cyan:'The object proves its lesson by answering a question. It can learn only one thing. One new student per day.',
 Navy:'At this rate, a childhood memory is lost every two dreams.',
 Lime:'A curse lasts six months.',
@@ -165,7 +165,7 @@ Gray:['Trial one. I wanted a gambler who could not leave the table, so I made th
 White:['Trial two. I wanted to see how long a person would accept bad odds for a pleasant surprise.','I chose the shower because people are hopeful there. The first subject won twice in a row and has been explaining that morning to himself ever since.','On average, every shower costs money. Holders know this. They shower anyway, and look at the tap for some time first.','A few give up and take baths, and are very smug about it. Some miss the game within the month.','Do not shower more than you must. Every attempt to win it back is one I enjoy.','A subject rigged a hose and called it a bath when it lost and a shower when it won. I warned them. I do not accept retrospective plumbing.'],
 Pink:['Trial three. Money alone was teaching me nothing, so I attached a view.','The first subject asked whether the visions were real. I told her that was the experiment. She has not asked again.','The blessing is small and welcome. The visions arrive rarely at first, then less rarely. Some show Heaven. Some do not.','Holders begin each morning cheerfully and end it looking over their shoulder. After enough years, they simply set out a second chair.','Enjoy the quiet days. Write nothing down that you do not wish to reread.','A subject tried to stay awake to avoid the next vision. It waited politely, then came at breakfast, and the day’s payment did not.'],
 Crimson:['Trial four. Someone always asks for more. I wished to learn how much more.','The first subject had prepared a speech about being careful. He did not finish it. He was, briefly, the richest man alive.','Nothing about this card is hidden. The number is printed for anyone to read, and still the hand reaches for it.','Those around the holder see sudden generosity and a great hurry. They do not know the reason, and the holder cannot make them understand in time.','I have no advice that would help. Offer the other card a second look.','A holder tried to bargain for the lost years. I gave the one warning. There was no occasion for a second.'],
-Teal:['You remember the song your mother hummed. I wondered what you would pay to keep it, and what you would be paid to lose it.','The first holder was a piano tuner. He noticed the music before anyone. He said it was slightly flat. Later he said nothing about it, because he could not recall that it was playing.','You make a good memory and check the room for melody. There is none. You relax. That was the ninth.','After it starts, the tracks move on with your happiness. Holders begin to flinch at birthdays. I see you deciding whether this afternoon was too nice.','Count carefully. You will want to stop counting, and later you will not be able to.','A holder had friends describe old days as new ones. Borrowed memories pay nothing. After the warning, the next real one went unpaid and still counted.'],
+Teal:['You remember the song your mother hummed. I wondered what you would pay to keep it, and what you would be paid to lose it.','The first holder was a piano tuner. He noticed the music before anyone. He said it was slightly flat. Later he stopped mentioning it. It had not stopped, and he had not forgotten it. He had simply run out of ways to complain.','You make a good memory and check the room for melody. There is none. You relax. That was the ninth.','After it starts, it does not stop. Every ten happy memories, there is a one in three chance that it moves further on. Until then, when the song ends, it simply begins again. And again. You will learn every crackle. Holders begin to flinch at birthdays. I see you deciding whether this afternoon was too nice.','Count carefully. You will want to stop counting, and later you will not be able to.','A holder had friends describe old days as new ones. Borrowed memories pay nothing. After the warning, the next real one went unpaid and still counted.'],
 Gold:['People say they would give anything to be admired. I took one of them at her word.','The first holder was a singer. Her tenth admirer was a boy with flowers. She has them still. The flowers wilted.','You hear a kind word and your stomach turns. You are counting. You tell yourself you are not.','Holders grow rude on purpose, then lonely. The people who love them praise them anyway, because they do not know what the count is.','Stop being remarkable. You will find that this is harder around people who are fond of you.','A holder collected compliments from strangers to spare his friends. Arranged praise paid nothing after the warning, but still advanced the count.'],
 Silver:['I watched someone do nothing and saw that the furniture was doing even less. That seemed unfair to you.','The first object to wake was a footstool. It asked what its duties were. The holder had no answer, and the footstool has been waiting in the doorway since.','Rest an hour and something opens eyes it does not have. It watches you be paid. It has not been.','Within a year the house is full of the unemployed. They are polite. That is what makes it unbearable. You will apologize to a kettle.','Give them tasks, names and somewhere to sit. Never discuss your income at home.','A holder rested in an empty field. The grass is alive already, so I woke his shoes, his buttons and his belt, after the warning.'],
 Cyan:['You always wanted to be a good teacher. You never considered what a student does afterwards.','The first pupil was a teaspoon that learned the capital of France. It has mentioned Paris at every meal for eleven years.','You feel proud when it answers. Then it corrects your pronunciation. The pride does not last the afternoon.','Holders choose lessons with great care. It hardly matters. A lamp that knows one small fact can be insufferable about it until the holder dies.','Teach quiet things facts that rarely come up. Never teach anything with wheels.','A holder whispered the answer and had the object repeat it. Echoes are not learning. After the warning, his real pupils began repeating him at night.'],
@@ -203,6 +203,18 @@ function route(){
   <footer class="cats">Category: ${g[0]}</footer></article>`;
   $('wiki').querySelector('[data-s]').outerHTML='<button class="jump">See also</button>';
   $('wiki').querySelector('.jump').onclick=()=>{$('smore').open=true;$('smore').scrollIntoView()};
+  if(c[0]==='Teal'){
+    const hide=(el,line)=>{
+      const b=document.createElement('button');
+      b.className='secret';b.textContent='\u266a';b.setAttribute('aria-label','A faint note');
+      b.onclick=()=>{b.textContent=line;b.classList.add('found')};
+      el.append(' ',b);
+    };
+    const paras=$('wiki').querySelectorAll('article p');
+    const lore=[...paras].find(p=>p.textContent.startsWith('After it starts'));
+    if(lore)hide(lore,'\u201cA Caretaker of some sort sold me his entire album.\u201d');
+    hide($('wiki').querySelector('.cats'),'\u201cSix hours, thirty minutes and thirty-one seconds. It\u2019s no more like that now.\u201d');
+  }
   const x=$('wiki').querySelector('.notice button');if(x)x.onclick=()=>x.parentNode.remove();
   $('find').onchange=e=>{const q=e.target.value.toLowerCase();const x=q&&C.find(x=>(x[0]+': '+x[1]).toLowerCase().includes(q));if(x)location.hash=slug(x)};
   scrollTo(0,0);
@@ -222,7 +234,7 @@ Gray:[[],()=>.62*2*24,'Rough average: two payouts, then an hour unconscious, all
 White:[[['Showers a day',1]],a=>a*(.4*1.24-.6*2.48),'An average. You lose money.'],
 Pink:[[['Blinks a day',14400],['Steps a day',6000],['Heartbeats a day',100800]],(a,b,c)=>(a*.2+b*.4+c*.02)*.001,'0.1% of one day’s Blue, Green and Purple total.'],
 Crimson:[[['Years of life you have left',50]],a=>a/.9999*3600*40000,'Expected total. You would last about one hour for each year.',1],
-Teal:[[],()=>80*400,'Expected total: about 80 good memories before the last stage.',1],
+Teal:[[],()=>180*400,'Expected total: about 180 good memories before the last stage.',1],
 Gold:[[['Genuine compliments a week',5]],a=>a*4000/7,'Count your admirers. Every tenth turns to gold.'],
 Silver:[[['Idle hours a day',3,24]],a=>a*200,'Each payment wakes an object.'],
 Cyan:[[['New students a week',7,7]],a=>a*800/7],

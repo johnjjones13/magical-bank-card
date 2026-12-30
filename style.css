@@ -58,3 +58,6 @@ summary h2{display:inline;border:0}
 .calc select{max-width:100%;font:inherit}
 
 #version{margin-top:24px;font-size:13px;opacity:.7}
+
+.secret{background:none;border:0;padding:0 4px;font:inherit;font-size:11px;color:inherit;opacity:.25}
+.secret.found{font-size:inherit;font-style:italic;text-align:left;opacity:.85}
