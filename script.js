@@ -179,8 +179,40 @@ Magenta:['I like long odds. I also like symmetry. One card for both.','The first
 Object.entries(R2).forEach(([k,v])=>L[k]=[v[0]+'</p><p>'+v[1],v[2]+'</p><p>'+v[3],v[4],v[5]]);
 const slug=c=>c[0].toLowerCase();
 const link=c=>`<a href="#${slug(c)}">${c[0]}: ${c[1]}</a>`;
+/* the Dealer's page: [record, struck-out claim, his correction] */
+const fix=(wrong,right)=>`<p><del>${wrong}</del></p><p class="fix"><b>Correction, in the Dealer’s hand:</b> ${right}</p>`;
+function dealerPage(){
+  $('wiki').hidden=false;$('home').hidden=true;
+  $('wiki').style.setProperty('--tint','#2a2740');
+  $('wiki').innerHTML=`<header class="bar"><a href="#home">← Main page</a></header>
+  <h1>The Dealer</h1><p class="from">From Magical Card Wiki</p>
+  <article>
+  <p><i>This record was compiled by a third party. <del>Struck-out lines</del> are its mistakes. The marked notes beneath them were added by the Dealer. Nobody saw him do it.</i></p>
+  <h2>Identity</h2>
+  <p>The Dealer is a hooded figure of unknown origin. Witnesses agree on two hands and very little else.</p>
+  ${fix('He has no face.','I have one. You were looking at the cards.')}
+  <h2>The offer</h2>
+  <p>He appears to a person once, holds out two cards and lets them keep one. Only the holder knows the card exists.</p>
+  ${fix('He chooses people who are desperate.','I choose people who will be interesting. Desperation is merely common.')}
+  <h2>The cards</h2>
+  <p>He invented every card himself, each to entertain him in a different way.</p>
+  ${fix('The golden statues are surely his favorite entertainment.','I have no favorite. A squeaking shoe is every bit as good as a statue.')}
+  <h2>Rules</h2>
+  <p>A holder may live with a card however they like. Trying to run it like a machine is abuse. The first abuse earns a warning, the only one a holder ever receives. After that, each punishment is greater than the last.</p>
+  ${fix('A clever enough holder can outwit him.','Once. I enjoy it very much, once.')}
+  <h2>Leaving</h2>
+  <p>A card leaves its holder only through a natural death. It cannot be forced, sold or given back.</p>
+  ${fix('He pities those who wish to return their cards.','I listen to them. It is not the same thing.')}
+  <h2>Purpose</h2>
+  <p>He does all of this for his own amusement.</p>
+  ${fix('Perhaps one day he will grow bored and stop.','You are still reading. So am I.')}
+  <footer class="cats">Category: Unverified</footer></article>`;
+  scrollTo(0,0);
+}
+const hood=$('hood');if(hood)hood.onclick=()=>{location.hash='dealer'};
 function route(){
   const h=location.hash.slice(1),n=C.findIndex(c=>slug(c)===h),c=C[n];
+  if(h==='dealer'){dealerPage();return}
   $('wiki').hidden=!c;$('home').hidden=!!c;
   if(!c)return;
   const g=G.find(g=>n>=g[1]&&n<g[2]);
@@ -198,7 +230,7 @@ function route(){
   <aside class="box"><h3 style="${style(c)}">${c[1]}</h3><div class="art" style="${style(c)}">${c[0]}</div><dl><dt>Group</dt><dd>${g[0]}</dd><dt>Color</dt><dd>${c[2]}</dd><dt>Reward</dt><dd>${c[6]}</dd><dt>Catch</dt><dd>${c[7]}</dd></dl></aside>
   <p><b>${c[1]}</b> is the ${c[0]} card of the Magical Card Collection, invented by the Dealer for his own amusement.</p>
   ${S.map(s=>`<details open><summary><h2>${s[0]}</h2></summary><p>${s[1]}</p></details>`).join('')}
-  ${L[c[0]]?'<p><i>Written by the Dealer.</i></p>':''}
+  ${L[c[0]]?'<p><i><a class="quiet" href="#dealer">Written by the Dealer.</a></i></p>':''}
   <details open id="smore"><summary><h2>See also</h2></summary><ul>${C.slice(g[1],g[2]).filter(x=>x!==c).map(x=>`<li>${link(x)}</li>`).join('')}<li><a href="#${slug(C[Math.random()*C.length|0])}">Random card</a></li></ul></details>
   <footer class="cats">Category: ${g[0]}</footer></article>`;
   $('wiki').querySelector('[data-s]').outerHTML='<button class="jump">See also</button>';

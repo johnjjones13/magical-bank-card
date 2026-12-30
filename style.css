@@ -61,3 +61,7 @@ summary h2{display:inline;border:0}
 
 .secret{background:none;border:0;padding:0 4px;font:inherit;font-size:11px;color:inherit;opacity:.25}
 .secret.found{font-size:inherit;font-style:italic;text-align:left;opacity:.85}
+
+.wiki a.quiet{color:inherit;text-decoration:none}
+del{opacity:.55}
+.fix{border-left:4px solid #c8414b;padding:4px 12px;color:#ff9aa2;font-style:italic}
