@@ -8,7 +8,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="All cards have their catches. Your pick for today?">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mbc.jjj13.workers.dev">
 <meta property="og:title" content="The Magical Card Collection">
 <meta property="og:description" content="All cards have their catches. Your pick for today?">
 <meta property="og:image" content="https://mbc.jjj13.workers.dev/preview.png">
@@ -23,6 +22,7 @@
 <div id="wiki" class="wiki" hidden></div>
 <div id="home">
 <h1>All cards have their catches.<br>Your pick for today?</h1>
+<p id="offer" role="status"></p>
 <svg class="stage" id="stage" viewBox="0 0 360 440">
 <g fill="none" stroke="#a9a6c0" stroke-width="1.5" stroke-linecap="round" opacity=".3">
 <path d="M96 222C128 202 122 180 122 150C124 96 148 68 184 56C190 60 190 66 188 68C220 78 238 108 238 150C238 180 232 202 264 222"/>
@@ -49,7 +49,10 @@
 </div>
 <div id="all"></div>
 </div>
+<footer id="version"></footer>
 </main>
+<script src="data.js"></script>
 <script src="script.js"></script>
+<script>document.getElementById('version').textContent=SITE_VERSION;</script>
 </body>
 </html>
