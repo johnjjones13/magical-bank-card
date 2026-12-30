@@ -11,6 +11,7 @@ A website for a fictional collection of 22 fortune cards, each invented by the D
 - One permanent lifetime pick
 - Search and group filters
 - Income calculator for all 22 cards
+- Share your pick with a link that offers a friend the same two cards
 - A wiki page for every card (spoilers inside)
 - Cards that flip into bank cards
 
@@ -21,6 +22,7 @@ A website for a fictional collection of 22 fortune cards, each invented by the D
 | `index.html` | Page structure |
 | `style.css` | Colors and layout |
 | `script.js` | Card data, lore and behavior |
+| `data.js` | Site version number |
 
 ## Run locally
 

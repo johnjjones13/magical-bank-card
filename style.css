@@ -56,3 +56,5 @@ summary h2{display:inline;border:0}
 .calc label{display:block;margin-top:10px}
 .calc input{display:block;margin:4px auto;width:160px;cursor:text;text-align:center;font:inherit}
 .calc select{max-width:100%;font:inherit}
+
+#version{margin-top:24px;font-size:13px;opacity:.7}
