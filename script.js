@@ -141,6 +141,7 @@ $('q').oninput=filter;
 filter();
 setInterval(()=>{if(done&&Date.now()-since>=864e5)deal()},30000);
 const N={
+Yellow:'A listener who learns where the money comes from remembers it for 24 hours but cannot pass it on. Speaking, writing or typing it produces something ordinary instead, noticed only afterwards. Then the memory goes.',
 Blue:'Natural blinks pay. People who can sneeze with their eyes open lose focus for the length of the sneeze.',
 Black:'The scolding must be genuine. The holder cannot take or offer bribes, and must not provoke anyone.',
 Gray:'With a 50% blackout chance on each payout, the holder averages two payouts before passing out.',
@@ -186,6 +187,7 @@ Violet:['The finest dilemma has no answer sheet. I removed it.','The first holde
 Amber:['People are proud of recovering. I wondered whether they would sell what did the recovering.','The first holder climbed back from ruin through stubbornness. He was paid, and afterwards found that he gave up on jars.','Each comeback is rewarded and takes its tool with it: humor, patience, hope. You must find another for next time.','Holders grow rich and narrow. They know exactly what they used to be good at. You can name yours, and you do not want to spend it.','Lean on people, so that no single quality does all the lifting.','A holder failed on purpose to rise again. After the warning, the rise paid nothing, and I still took the quality.'],
 Magenta:['I like long odds. I also like symmetry. One card for both.','The first holder found a ring he had lost as a child. A day later, a single hailstone broke his window, and nothing else on the street.','Something wonderful and unlikely happens. You are paid. Then you have one day to wonder what its opposite looks like.','Holders stop buying raffle tickets. Luck finds them anyway, and they receive good news with a very still face.','Enjoy the small wins. Spend the day after a large one somewhere quiet.','A holder bought thousands of tickets to force a win. Bought luck is arithmetic. It paid nothing after the warning, and the misfortune came regardless.']};
 Object.entries(R2).forEach(([k,v])=>L[k]=[v[0]+'</p><p>'+v[1],v[2]+'</p><p>'+v[3],v[4],v[5]]);
+L.Yellow[1]+='</p><p>Ask a sleeper where the money comes from, and they will tell you: “I got it from my magical Yellow credit card.” You will have one full day to enjoy knowing. Do try to tell someone. You will hear yourself say that we should get more eggs. I never tire of it.';
 const slug=c=>c[0].toLowerCase();
 const link=c=>`<a href="#${slug(c)}">${c[0]}: ${c[1]}</a>`;
 /* the Dealer's page: [record, struck-out claim, his correction] */
