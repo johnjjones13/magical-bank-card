@@ -65,3 +65,7 @@ summary h2{display:inline;border:0}
 .wiki a.quiet{color:inherit;text-decoration:none}
 del{opacity:.55}
 .fix{border-left:4px solid #c8414b;padding:4px 12px;color:#ff9aa2;font-style:italic}
+
+/* larger tap targets */
+.grid a,.wiki li a{display:inline-block;padding:8px 10px}
+.jump{padding:6px 0}

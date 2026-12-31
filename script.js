@@ -20,9 +20,10 @@ const C=[
 ['Lime','The Lucky Disaster','#84CC16','#A3E635','#65A30D',D,'Weekly: $40 to $40,000','10% chance of six months without luck, when it pays only $40 a week.',35],
 ['Ivory','The Benevolent Burden','#F2E8CF','#FFFFF0','#8C6239',D,'$8,000 per misfortune prevented','An equal inconvenience becomes yours.',50],
 ['Ebony','The Black Debt','#3B2F2A','#292524','#555D50',W,'$800,000 loan','Repay $80,000 a year, up to $2 million, or lose possessions.',20],
-['Violet','The Road Not Taken','#8B5CF6','#7C3AED','#A78BFA',W,'$40,000 per major life decision','Never learn how the other choice went.',null],
+['Violet','The Road Not Taken','#8B5CF6','#7C3AED','#A78BFA','#000000','$40,000 per major life decision','Never learn how the other choice went.',null],
 ['Amber','The Comeback Clause','#B45309','#D97706','#F59E0B',W,'$500,000 per real comeback','Lose the quality that got you through.',55],
 ['Magenta','The Unlikely Fortune','#C026D3','#D946EF','#A21CAF',W,'$40,000 per lucky long shot','An equally unlikely misfortune 24 hours later.',42]];
+const PT={Amber:D,Magenta:D,Violet:W}; /* reward panel text */
 const $=id=>document.getElementById(id);
 const style=c=>`background:${c[2]};color:${c[5]};border-color:${c[4]}`;
 let pair,done,since;
@@ -70,7 +71,7 @@ $('all').innerHTML=G.map(g=>`<h3>${g[0]}</h3><div class="grid">${C.slice(g[1],g[
 function face(t,flip){
   const n=+t.dataset.i,c=C[n];t.dataset.f=flip?1:'';
   t.innerHTML=flip?`<b>Fortune Bank</b><span style="background:${c[3]};width:40px;height:28px;border-radius:6px"></span><span>•••• •••• •••• ${String(n+1).padStart(4,'0')}</span><small>CARDHOLDER · ${c[0]}</small>`
-  :`<b>${c[0]}<small>${c[1]}</small></b><span style="background:${c[3]};border-radius:8px;padding:8px">${c[6]}</span><small>Catch: ${c[7]}</small>`;
+  :`<b>${c[0]}<small>${c[1]}</small></b><span style="background:${c[3]};color:${PT[c[0]]||c[5]};border-radius:8px;padding:8px">${c[6]}</span><small>Catch: ${c[7]}</small>`;
 }
 document.querySelectorAll('.tile').forEach(t=>{face(t);t.onclick=()=>face(t,!t.dataset.f)});
 function life(){
