@@ -41,6 +41,8 @@ function deal(saved){
     const same=!saved||offer.every(n=>saved.p.includes(n));
     $('offer').textContent=same?'A friend was offered these two cards. What would you take?':`A friend was offered ${C[offer[0]][0]} or ${C[offer[1]][0]}. You have already picked today. Open this link again tomorrow to choose.`;
   }else $('offer').textContent='';
+  const last=!saved&&past(Date.now());
+  if(last)$('offer').textContent+=` \u201cLast time you took ${C[last[1]][0]}. Still sure?\u201d`;
   $('stage').setAttribute('class','stage');$('result').innerHTML='';
   $('hands').innerHTML=pair.map((c,i)=>{const x=i?300:60,s=i?230:130;return `<g class="arm" id="a${i}"><path d="M${s} 190L${x} 260" stroke="#a9a6c0" stroke-opacity=".05" stroke-width="28" stroke-linecap="round"/><g class="card pick" id="c${i}" tabindex="0" role="button" aria-label="Choose the ${c[0]} card" data-i="${i}"><rect x="${x-33}" y="200" width="66" height="96" rx="8" fill="${c[2]}" stroke="${c[4]}" stroke-width="4"/><text x="${x}" y="240" text-anchor="middle" fill="${c[5]}" font-size="15" font-weight="bold">${c[0]}</text><g transform="translate(${x} 296) scale(${i?-1:1} 1)" fill="#0d0c14" stroke="#b9b6cc" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 60L-16 46C-26 22-24-4-10-22C-4-30 7-25 3-15C-3-2-3 8 4 16C16 10 28 8 33 4C41 14 36 28 22 38L20 60"/><path d="M33-36c14-2 15 11 0 12zM33-23c16-2 17 12 0 13zM33-9c14-1 14 11 0 12z"/><path fill="none" d="M-8-20q5-6 9-1M-19 2q6 4 13 2M-20 18q5 3 9 2M8 24q10-2 17-11M-2 34q8 6 6 18M38-30h3M39-16h3M37-3h3"/></g></g></g>`}).join('');
 }
@@ -56,6 +58,8 @@ function choose(i,at){
     else v=c[8]>o[8]?`Good call. This was the better pick over ${o[0]}.`:`${o[0]} (${o[1]}) would have been the better pick.`;
   }
   $('result').innerHTML=`<div class="panel" style="${style(c)}"><h2>${c[0]}: ${c[1]}</h2><p><b>Reward:</b> ${c[6]}</p><p><b>Catch:</b> ${c[7]}</p><p><b>${v}</b></p><a href="#${c[0].toLowerCase()}">Read the wiki page</a></div><p role="status"><b>You have chosen your card for today. Come back 24 hours later.</b><br>Next pick: ${new Date(since+864e5).toLocaleString()}</p>`;
+  const last=past(since);
+  if(last)$('result').insertAdjacentHTML('beforeend',`<p><i>\u201c${C[last[1]]===pair[i]?'The same as before. Consistent. That is not always the same as right.':'You changed your mind. Was it something I said?'}\u201d</i></p>`);
   $('result').insertAdjacentHTML('beforeend','<button class="main" id="share">Share your pick</button><p id="shared" role="status"></p>');
   $('share').onclick=()=>share(i);
 }
@@ -88,6 +92,11 @@ async function share(i){
   }catch(e){
     if(e.name!=='AbortError')$('shared').textContent=`Copy this: ${text} ${url}`;
   }
+}
+/* the latest earlier pick from this same pair */
+function past(before){
+  const p=pair.map(c=>C.indexOf(c));
+  return (get('hist')||[]).filter(x=>x[0]<before&&p.includes(x[1])&&p.includes(x[2])).pop();
 }
 function record(t,a,b){
   set('hist',[...(get('hist')||[]),[t,a,b]].slice(-100));showPicks();
